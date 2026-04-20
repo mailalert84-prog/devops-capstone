@@ -1,0 +1,26 @@
+# Placeholder — real linting added in Lab 06.
+# Fails fast on accidental large files and merge-conflict markers.
+set -eu
+
+# 1) Reject files over 5 MB (safely, without xargs exit-code traps)
+fail=0
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  [ -f "$f" ] || continue
+  size=$(wc -c <"$f")
+  if [ "$size" -gt 5242880 ]; then
+    echo "✖ Commit blocked — file over 5 MB: $f ($size bytes)"
+    fail=1
+  fi
+done <<EOT
+$(git diff --cached --name-only --diff-filter=AM)
+EOT
+[ "$fail" -eq 0 ] || exit 1
+
+# 2) Reject leftover merge-conflict markers in staged diff
+if git diff --cached -U0 | grep -Eq '^\+(<<<<<<<|=======|>>>>>>>)'; then
+  echo "✖ Commit blocked — merge conflict markers detected."
+  exit 1
+fi
+
+exit 0

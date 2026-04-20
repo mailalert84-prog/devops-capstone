@@ -1,0 +1,21 @@
+{
+  "name": "devops-capstone",
+  "version": "1.0.0",
+  "description": "Learning DevOps by building a hybrid Linux/Windows microservice platform, fully IaC'd, GitOps-delivered, and SLO-observed.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "prepare": "husky"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "husky": "^9.1.7"
+  }
+}
