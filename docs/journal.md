@@ -6,3 +6,4 @@
 - [ ] Commitlint rejects non-conventional messages
 - [ ] `main` branch protected by ruleset
 - [ ] First PR merged via UI
+direct push attempt
